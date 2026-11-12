@@ -2,7 +2,8 @@
 
 xcode-select -p &>/dev/null || xcode-select --install
 
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+# zsh doesn't set BASH_SOURCE; ${0:A:h} is the absolute directory of this script.
+SCRIPT_DIR="${0:A:h}"
 
 cd "$SCRIPT_DIR/Fonts/JetBrainsMono-2.304/"
 sudo cp *.ttf /Library/Fonts
