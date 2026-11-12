@@ -78,7 +78,10 @@ brew install --quiet ffmpeg
 brew install --cask google-cloud-sdk
 brew install --cask docker
 
-# Install/update latest LTS Node via fnm and pin as default
+# Install/update latest LTS Node via fnm and pin as default.
+# This script runs non-interactively, so ~/.zshrc's `fnm env` hasn't run; without it
+# `fnm use` can't switch versions and npm isn't on PATH.
+eval "$(fnm env --shell zsh)"
 fnm install --lts
 fnm default lts-latest
 fnm use lts-latest
