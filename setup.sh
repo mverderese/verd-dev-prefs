@@ -67,6 +67,12 @@ ln -s "$SCRIPT_DIR/dotfiles/claude-global.md" ~/.claude/CLAUDE.md
 rm -f ./.claude/statusline-command.sh
 ln -s "$SCRIPT_DIR/dotfiles/statusline-command.sh" ~/.claude/statusline-command.sh
 
+# Link each skill on its own so skills installed by other tools stay in place
+mkdir -p ~/.claude/skills
+for skill in "$SCRIPT_DIR"/claude-skills/*/; do
+    ln -sfn "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
+done
+
 
 brew install --quiet fnm
 brew install --quiet uv
